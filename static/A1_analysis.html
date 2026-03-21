@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A1池 - 石斑鱼养殖病害分析</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            padding: 30px 0;
+        }
+        
+        header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .main-panel {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .section {
+            padding: 25px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* 水质数据表格 */
+        .water-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .water-table th, .water-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .water-table th {
+            background: #f5f5f5;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .water-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status-normal {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .status-warning {
+            color: #ff9800;
+            font-weight: bold;
+        }
+        
+        .status-danger {
+            color: #f44336;
+            font-weight: bold;
+        }
+        
+        /* 视频区域 */
+        .video-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+        
+        .video-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .video-item h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .video-item p {
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .behavior-tag {
+            display: inline-block;
+            background: #ffebee;
+            color: #c62828;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+        
+        video {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        /* 分析结果 */
+        .analysis-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 15px;
+        }
+        
+        .analysis-box h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+        }
+        
+        .analysis-content {
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .risk-high {
+            background: #ffebee;
+            border-left-color: #f44336;
+        }
+        
+        .risk-high h3 {
+            color: #c62828;
+        }
+        
+        /* 建议列表 */
+        .suggestion-list {
+            background: #e8f5e9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+        
+        .suggestion-list h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .suggestion-list ol {
+            padding-left: 20px;
+        }
+        
+        .suggestion-list li {
+            padding: 8px 0;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #5a6fd6;
+            transform: translateY(-2px);
+        }
+        
+        .highlight {
+            background: #fff59d;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐟 A1池 - 蓝瓜子斑石斑鱼养殖分析</h1>
+            <p>基于本体知识库的病害防控智能分析</p>
+        </header>
+        
+        <!-- 水质数据展示 -->
+        <div class="main-panel">
+            <div class="section">
+                <h2>📊 DataWater.xlsx 水质监测数据</h2>
+                <table class="water-table">
+                    <tr>
+                        <th>监测指标</th>
+                        <th>数值</th>
+                        <th>标准范围</th>
+                        <th>状态</th>
+                    </tr>
+                    <tr>
+                        <td>系统编号</td>
+                        <td>A1</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>所在楼栋</td>
+                        <td>1栋</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>水温</td>
+                        <td>28.6 ℃</td>
+                        <td>26-32 ℃</td>
+                        <td class="status-normal">✓ 正常</td>
+                    </tr>
+                    <tr>
+                        <td>盐度</td>
+                        <td>29.9 ‰</td>
+                        <td>25-35 ‰</td>
+                        <td class="status-normal">✓ 正常</td>
+                    </tr>
+                    <tr>
+                        <td>pH值</td>
+                        <td>7.5</td>
+                        <td>7.0-8.5</td>
+                        <td class="status-normal">✓ 正常</td>
+                    </tr>
+                    <tr>
+                        <td>溶氧</td>
+                        <td>7.6 mg/L</td>
+                        <td>≥5 mg/L</td>
+                        <td class="status-normal">✓ 正常</td>
+                    </tr>
+                    <tr>
+                        <td>氨氮</td>
+                        <td>0 mg/L</td>
+                        <td>≤0.3 mg/L</td>
+                        <td class="status-normal">✓ 正常</td>
+                    </tr>
+                    <tr>
+                        <td>亚硝酸盐</td>
+                        <td>0.0 mg/L</td>
+                        <td>≤0.1 mg/L</td>
+                        <td class="status-normal">✓ 正常</td>
+                    </tr>
+                    <tr>
+                        <td>弧菌量</td>
+                        <td>＜10 个/ml</td>
+                        <td>≤1000 个/ml</td>
+                        <td class="status-normal">✓ 正常</td>
+                    </tr>
+                    <tr>
+                        <td>弧菌去除率</td>
+                        <td>＜100%</td>
+                        <td>≥80%</td>
+                        <td class="status-normal">✓ 正常</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 视频展示 -->
+        <div class="main-panel">
+            <div class="section">
+                <h2>🎥 接入的异常行为视频</h2>
+                <div class="video-container">
+                    <div class="video-item">
+                        <h3>📹 A1-蓝瓜子斑（细斑石斑鱼）沉底擦底游动异常视频</h3>
+                        <p><strong>视频路径：</strong>d:\SBY\0320FISHBH\A1-蓝瓜子斑（细斑石斑鱼）沉底擦底游动异常视频.mp4</p>
+                        <p><strong>检测到的异常行为：</strong></p>
+                        <div>
+                            <span class="behavior-tag">⚠️ 擦底游动</span>
+                            <span class="behavior-tag">⚠️ 沉底行为</span>
+                        </div>
+                        <video controls width="100%" style="max-width: 600px; margin-top: 15px;">
+                            <source src="/video/A1-蓝瓜子斑（细斑石斑鱼）沉底擦底游动异常视频.mp4" type="video/mp4">
+                            您的浏览器不支持视频播放
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 本体逻辑分析 -->
+        <div class="main-panel">
+            <div class="section">
+                <h2>🔍 基于本体的智能分析</h2>
+                
+                <div class="analysis-box risk-high">
+                    <h3>⚠️ 异常行为分析</h3>
+                    <div class="analysis-content">
+                        <p><strong>【擦底游动行为本体推理】</strong></p>
+                        <p>根据fish_disease_ontology.ttl本体库定义：</p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li><span class="highlight">行为类型</span>：BottomScrubbing（擦底游动）</li>
+                            <li><span class="highlight">行为描述</span>：石斑鱼频繁在池底摩擦身体游动</li>
+                            <li><span class="highlight">可能原因</span>：
+                                <ul style="margin: 5px 0; padding-left: 20px;">
+                                    <li>体表寄生虫感染（如刺激隐核虫、指环虫）</li>
+                                    <li>细菌性皮肤病</li>
+                                    <li>水质恶化导致体表黏液异常</li>
+                                    <li>外伤或溃疡引起的不适</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>【关联病害推理】</strong></p>
+                        <p>根据本体规则库，擦底游动行为与以下病害相关：</p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li><strong>寄生虫病</strong>（刺激隐核虫/指环虫）- 风险等级：中</li>
+                            <li><strong>细菌性皮肤病</strong> - 风险等级：中</li>
+                            <li><strong>体表溃疡病</strong> - 风险等级：中</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="analysis-box" style="margin-top: 20px;">
+                    <h3>📊 水质指标分析</h3>
+                    <div class="analysis-content">
+                        <p><strong>【水质状况评估】</strong></p>
+                        <p>A1池水质各项指标均在正常范围内：</p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>✓ 水温28.6℃（适宜范围26-32℃）</li>
+                            <li>✓ 盐度29.9‰（适宜范围25-35‰）</li>
+                            <li>✓ pH 7.5（适宜范围7.0-8.5）</li>
+                            <li>✓ 溶氧7.6mg/L（充足，>5mg/L）</li>
+                            <li>✓ 氨氮0mg/L（优良，<0.3mg/L）</li>
+                            <li>✓ 亚硝酸盐0mg/L（优良，<0.1mg/L）</li>
+                            <li>✓ 弧菌量<10个/ml（安全，<1000个/ml）</li>
+                        </ul>
+                        <p><strong>结论：</strong>水质良好，排除水质应激导致的擦底行为。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 综合诊断与建议 -->
+        <div class="main-panel">
+            <div class="section">
+                <h2>📋 综合诊断报告</h2>
+                
+                <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                    <h3 style="color: #333; margin-bottom: 15px;">诊断总结</h3>
+                    <p style="line-height: 1.8; color: #333;">
+                        A1池蓝瓜子斑石斑鱼出现<span class="highlight">擦底游动异常行为</span>，
+                        但水质各项指标均正常。根据本体知识库推理，<strong>高度怀疑寄生虫感染</strong>
+                        （刺激隐核虫或指环虫）或<strong>细菌性皮肤病</strong>。
+                    </p>
+                </div>
+                
+                <div class="suggestion-list">
+                    <h3>💡 防控建议</h3>
+                    <ol>
+                        <li><strong>立即检查鱼体：</strong>捕捞病鱼进行体表检查，观察是否有寄生虫、红点、溃疡等症状</li>
+                        <li><strong>显微镜检查：</strong>取体表黏液和鳃丝进行镜检，确认寄生虫种类</li>
+                        <li><strong>针对性治疗：</strong>
+                            <ul style="margin: 5px 0; color: #555;">
+                                <li>如确认寄生虫：使用硫酸铜或福尔马林全池泼洒</li>
+                                <li>如确认细菌感染：使用抗生素药饵投喂</li>
+                            </ul>
+                        </li>
+                        <li><strong>加强消毒：</strong>使用二氧化氯或漂白粉进行水体消毒</li>
+                        <li><strong>营养强化：</strong>投喂富含维生素的饲料，增强鱼体免疫力</li>
+                        <li><strong>隔离观察：</strong>将症状严重的鱼隔离治疗，防止传染</li>
+                        <li><strong>持续监测：</strong>每日观察鱼群行为，记录擦底频率变化</li>
+                    </ol>
+                </div>
+                
+                <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                    <p style="color: #1565c0;">
+                        <strong>📌 注意事项：</strong>虽然水质良好，但擦底行为持续存在可能导致体表损伤，
+                        增加继发感染风险，建议3天内完成检查并开始治疗。
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="/" class="back-btn">← 返回主页面</a>
+        </div>
+    </div>
+</body>
+</html>

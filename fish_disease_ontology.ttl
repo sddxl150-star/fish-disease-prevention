@@ -1,0 +1,382 @@
+@prefix : <http://www.fish-disease-ontology.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://www.fish-disease-ontology.org/ontology> rdf:type owl:Ontology ;
+                                                  rdfs:comment "石斑鱼养殖病害防控本体"@zh ;
+                                                  rdfs:label "Fish Disease Prevention Ontology"@en .
+
+#################################################################
+#    类定义 Classes
+#################################################################
+
+###  http://www.fish-disease-ontology.org/ontology#WaterQualityParameter
+:WaterQualityParameter rdf:type owl:Class ;
+                       rdfs:label "水质参数"@zh ;
+                       rdfs:comment "水体监测的各项指标"@zh .
+
+###  http://www.fish-disease-ontology.org/ontology#FishBehavior
+:FishBehavior rdf:type owl:Class ;
+              rdfs:label "鱼类行为"@zh ;
+              rdfs:comment "石斑鱼的游动行为类型"@zh .
+
+###  http://www.fish-disease-ontology.org/ontology#AbnormalBehavior
+:AbnormalBehavior rdf:type owl:Class ;
+                  rdfs:subClassOf :FishBehavior ;
+                  rdfs:label "异常行为"@zh ;
+                  rdfs:comment "鱼类表现出的异常游动行为"@zh .
+
+###  http://www.fish-disease-ontology.org/ontology#NormalBehavior
+:NormalBehavior rdf:type owl:Class ;
+                rdfs:subClassOf :FishBehavior ;
+                rdfs:label "正常行为"@zh .
+
+###  http://www.fish-disease-ontology.org/ontology#Disease
+:Disease rdf:type owl:Class ;
+         rdfs:label "病害"@zh ;
+         rdfs:comment "石斑鱼可能患有的疾病"@zh .
+
+###  http://www.fish-disease-ontology.org/ontology#BacterialDisease
+:BacterialDisease rdf:type owl:Class ;
+                  rdfs:subClassOf :Disease ;
+                  rdfs:label "细菌性疾病"@zh .
+
+###  http://www.fish-disease-ontology.org/ontology#ViralDisease
+:ViralDisease rdf:type owl:Class ;
+              rdfs:subClassOf :Disease ;
+              rdfs:label "病毒性疾病"@zh .
+
+###  http://www.fish-disease-ontology.org/ontology#ParasiticDisease
+:ParasiticDisease rdf:type owl:Class ;
+                  rdfs:subClassOf :Disease ;
+                  rdfs:label "寄生虫病"@zh .
+
+###  http://www.fish-disease-ontology.org/ontology#EnvironmentalStress
+:EnvironmentalStress rdf:type owl:Class ;
+                     rdfs:subClassOf :Disease ;
+                     rdfs:label "环境应激"@zh .
+
+###  http://www.fish-disease-ontology.org/ontology#RiskLevel
+:RiskLevel rdf:type owl:Class ;
+           rdfs:label "风险等级"@zh .
+
+#################################################################
+#    水质参数实例
+#################################################################
+
+###  石斑鱼养殖水质标准（基于本体库定义）
+###  溶解氧≥5mg/L、COD≤3mg/L、pH 7.8-8.5、汞≤0.0002mg/L、铅≤0.005mg/L
+###  无机氮≤0.03mg/L、无机磷≤0.3mg/L、盐度25-35、年平均水温22-30℃
+
+:WaterTemperature rdf:type :WaterQualityParameter ;
+                  rdfs:label "水温"@zh ;
+                  :hasUnit "℃" ;
+                  :minNormal 22.0 ;
+                  :maxNormal 30.0 ;
+                  :minWarning 20.0 ;
+                  :maxWarning 32.0 ;
+                  :dangerBelow 18.0 ;
+                  :dangerAbove 35.0 ;
+                  rdfs:comment "年平均水温22-30℃，避开极端低温或高温区域"@zh .
+
+:Salinity rdf:type :WaterQualityParameter ;
+          rdfs:label "盐度"@zh ;
+          :hasUnit "‰" ;
+          :minNormal 25.0 ;
+          :maxNormal 35.0 ;
+          :minWarning 23.0 ;
+          :maxWarning 37.0 ;
+          :dangerBelow 20.0 ;
+          :dangerAbove 40.0 ;
+          rdfs:comment "盐度25-35‰"@zh .
+
+:pH rdf:type :WaterQualityParameter ;
+    rdfs:label "pH"@zh ;
+    :hasUnit "" ;
+    :minNormal 7.8 ;
+    :maxNormal 8.5 ;
+    :minWarning 7.5 ;
+    :maxWarning 9.0 ;
+    :dangerBelow 7.0 ;
+    :dangerAbove 9.5 ;
+    rdfs:comment "pH 7.8-8.5"@zh .
+
+:DissolvedOxygen rdf:type :WaterQualityParameter ;
+                 rdfs:label "溶氧"@zh ;
+                 :hasUnit "mg/L" ;
+                 :minNormal 5.0 ;
+                 :maxNormal 20.0 ;
+                 :minWarning 3.0 ;
+                 :maxWarning 25.0 ;
+                 :dangerBelow 2.0 ;
+                 :dangerAbove 30.0 ;
+                 rdfs:comment "溶解氧≥5mg/L"@zh .
+
+:ChemicalOxygenDemand rdf:type :WaterQualityParameter ;
+                      rdfs:label "化学需氧量(COD)"@zh ;
+                      :hasUnit "mg/L" ;
+                      :minNormal 0.0 ;
+                      :maxNormal 3.0 ;
+                      :minWarning 0.0 ;
+                      :maxWarning 5.0 ;
+                      :dangerAbove 10.0 ;
+                      rdfs:comment "COD≤3mg/L"@zh .
+
+:Mercury rdf:type :WaterQualityParameter ;
+         rdfs:label "汞"@zh ;
+         :hasUnit "mg/L" ;
+         :minNormal 0.0 ;
+         :maxNormal 0.0002 ;
+         :minWarning 0.0 ;
+         :maxWarning 0.0005 ;
+         :dangerAbove 0.001 ;
+         rdfs:comment "汞≤0.0002mg/L"@zh .
+
+:Lead rdf:type :WaterQualityParameter ;
+      rdfs:label "铅"@zh ;
+      :hasUnit "mg/L" ;
+      :minNormal 0.0 ;
+      :maxNormal 0.005 ;
+      :minWarning 0.0 ;
+      :maxWarning 0.01 ;
+      :dangerAbove 0.05 ;
+      rdfs:comment "铅≤0.005mg/L"@zh .
+
+:InorganicNitrogen rdf:type :WaterQualityParameter ;
+                   rdfs:label "无机氮"@zh ;
+                   :hasUnit "mg/L" ;
+                   :minNormal 0.0 ;
+                   :maxNormal 0.03 ;
+                   :minWarning 0.0 ;
+                   :maxWarning 0.05 ;
+                   :dangerAbove 0.1 ;
+                   rdfs:comment "无机氮≤0.03mg/L"@zh .
+
+:InorganicPhosphorus rdf:type :WaterQualityParameter ;
+                     rdfs:label "无机磷"@zh ;
+                     :hasUnit "mg/L" ;
+                     :minNormal 0.0 ;
+                     :maxNormal 0.3 ;
+                     :minWarning 0.0 ;
+                     :maxWarning 0.5 ;
+                     :dangerAbove 1.0 ;
+                   rdfs:comment "无机磷≤0.3mg/L"@zh .
+
+:AmmoniaNitrogen rdf:type :WaterQualityParameter ;
+                 rdfs:label "氨氮"@zh ;
+                 :hasUnit "mg/L" ;
+                 :minNormal 0.0 ;
+                 :maxNormal 0.3 ;
+                 :minWarning 0.0 ;
+                 :maxWarning 0.5 ;
+                 :dangerAbove 1.0 .
+
+:Nitrite rdf:type :WaterQualityParameter ;
+         rdfs:label "亚硝酸盐"@zh ;
+         :hasUnit "mg/L" ;
+         :minNormal 0.0 ;
+         :maxNormal 0.1 ;
+         :minWarning 0.0 ;
+         :maxWarning 0.3 ;
+         :dangerAbove 0.5 .
+
+:VibrioCount rdf:type :WaterQualityParameter ;
+             rdfs:label "弧菌量"@zh ;
+             :hasUnit "个/ml" ;
+             :minNormal 0.0 ;
+             :maxNormal 1000.0 ;
+             :minWarning 0.0 ;
+             :maxWarning 5000.0 ;
+             :dangerAbove 10000.0 .
+
+#################################################################
+#    行为实例
+#################################################################
+
+:NormalSwimming rdf:type :NormalBehavior ;
+                rdfs:label "正常游动"@zh ;
+                rdfs:comment "鱼群均匀分布，游动自如"@zh .
+
+:BottomScrubbing rdf:type :AbnormalBehavior ;
+                 rdfs:label "擦底游动"@zh ;
+                 rdfs:comment "鱼体频繁摩擦池底游动"@zh ;
+                 :indicatesSymptom "体表寄生虫感染" ;
+                 :indicatesSymptom "细菌性皮肤病" ;
+                 :indicatesSymptom "水质恶化导致体表黏液异常" ;
+                 :indicatesSymptom "外伤或溃疡引起的不适" .
+
+:IsolatedSwimming rdf:type :AbnormalBehavior ;
+                  rdfs:label "离群游动"@zh ;
+                  rdfs:comment "鱼远离群体，独自在角落或水面游动"@zh ;
+                  :indicatesSymptom "病毒性疾病早期" ;
+                  :indicatesSymptom "细菌性败血症" ;
+                  :indicatesSymptom "寄生虫感染导致体力衰弱" ;
+                  :indicatesSymptom "水质应激反应" ;
+                  :indicatesSymptom "消化系统疾病" .
+
+:WallSwimming rdf:type :AbnormalBehavior ;
+              rdfs:label "靠壁游动"@zh ;
+              rdfs:comment "鱼沿着池壁持续游动"@zh ;
+              :indicatesSymptom "水体环境应激" ;
+              :indicatesSymptom "寄生虫感染" ;
+              :indicatesSymptom "缺氧早期症状" .
+
+#################################################################
+#    病害实例
+#################################################################
+
+:ViralNervousNecrosis rdf:type :ViralDisease ;
+                      rdfs:label "病毒性神经坏死病"@zh ;
+                      :riskLevel "HIGH" ;
+                      :hasSymptom "离群独游" ;
+                      :hasSymptom "体色发黑" ;
+                      :hasSymptom "螺旋式游动" ;
+                      :hasSymptom "食欲减退" ;
+                      :triggeredBy :AmmoniaNitrogen ;
+                      :triggeredBy :DissolvedOxygen ;
+                      :associatedBehavior :IsolatedSwimming ;
+                      :emergencyAction "立即隔离病鱼" ;
+                      :emergencyAction "停止投喂" ;
+                      :emergencyAction "全池消毒" ;
+                      :emergencyAction "联系兽医确诊" ;
+                      :prevention "加强苗种检疫" ;
+                      :prevention "控制养殖密度" ;
+                      :prevention "保持水质稳定" ;
+                      :prevention "定期疫苗接种" .
+
+:ParasiteInfection rdf:type :ParasiticDisease ;
+                   rdfs:label "寄生虫病"@zh ;
+                   :riskLevel "MEDIUM" ;
+                   :hasSymptom "擦底游动" ;
+                   :hasSymptom "体表黏液增多" ;
+                   :hasSymptom "局部出血" ;
+                   :hasSymptom "食欲下降" ;
+                   :triggeredBy :VibrioCount ;
+                   :associatedBehavior :BottomScrubbing ;
+                   :emergencyAction "显微镜检查确认虫种" ;
+                   :emergencyAction "针对性使用杀虫剂" ;
+                   :emergencyAction "改善水质" ;
+                   :emergencyAction "加强营养" ;
+                   :prevention "定期驱虫" ;
+                   :prevention "控制养殖密度" ;
+                   :prevention "保持良好水质" ;
+                   :prevention "新鱼入池前检疫" .
+
+:BacterialSepticemia rdf:type :BacterialDisease ;
+                     rdfs:label "细菌性败血症"@zh ;
+                     :riskLevel "HIGH" ;
+                     :hasSymptom "离群" ;
+                     :hasSymptom "体表出血" ;
+                     :hasSymptom "鳃盖充血" ;
+                     :hasSymptom "肛门红肿" ;
+                     :triggeredBy :VibrioCount ;
+                     :triggeredBy :AmmoniaNitrogen ;
+                     :associatedBehavior :IsolatedSwimming ;
+                     :associatedBehavior :BottomScrubbing ;
+                     :emergencyAction "药敏试验选择抗生素" ;
+                     :emergencyAction "全池泼洒抗菌药物" ;
+                     :emergencyAction "投喂药饵" ;
+                     :emergencyAction "大量换水" ;
+                     :prevention "定期消毒" ;
+                     :prevention "避免鱼体受伤" ;
+                     :prevention "控制投喂量" ;
+                     :prevention "监测弧菌数量" .
+
+:WaterQualityStress rdf:type :EnvironmentalStress ;
+                    rdfs:label "水质应激综合征"@zh ;
+                    :riskLevel "MEDIUM" ;
+                    :hasSymptom "靠壁游动" ;
+                    :hasSymptom "呼吸急促" ;
+                    :hasSymptom "体色变淡" ;
+                    :hasSymptom "反应迟钝" ;
+                    :triggeredBy :pH ;
+                    :triggeredBy :DissolvedOxygen ;
+                    :triggeredBy :AmmoniaNitrogen ;
+                    :triggeredBy :Nitrite ;
+                    :associatedBehavior :WallSwimming ;
+                    :associatedBehavior :IsolatedSwimming ;
+                    :emergencyAction "大量换水" ;
+                    :emergencyAction "开启增氧设备" ;
+                    :emergencyAction "调节pH值" ;
+                    :emergencyAction "使用水质改良剂" ;
+                    :prevention "定期监测水质" ;
+                    :prevention "科学投喂" ;
+                    :prevention "及时清污" ;
+                    :prevention "保持水体流动" .
+
+#################################################################
+#    属性定义
+#################################################################
+
+:hasUnit rdf:type owl:DatatypeProperty ;
+         rdfs:domain :WaterQualityParameter ;
+         rdfs:range xsd:string ;
+         rdfs:label "单位"@zh .
+
+:minNormal rdf:type owl:DatatypeProperty ;
+           rdfs:domain :WaterQualityParameter ;
+           rdfs:range xsd:float ;
+           rdfs:label "正常最小值"@zh .
+
+:maxNormal rdf:type owl:DatatypeProperty ;
+           rdfs:domain :WaterQualityParameter ;
+           rdfs:range xsd:float ;
+           rdfs:label "正常最大值"@zh .
+
+:minWarning rdf:type owl:DatatypeProperty ;
+            rdfs:domain :WaterQualityParameter ;
+            rdfs:range xsd:float ;
+            rdfs:label "警告最小值"@zh .
+
+:maxWarning rdf:type owl:DatatypeProperty ;
+            rdfs:domain :WaterQualityParameter ;
+            rdfs:range xsd:float ;
+            rdfs:label "警告最大值"@zh .
+
+:dangerBelow rdf:type owl:DatatypeProperty ;
+             rdfs:domain :WaterQualityParameter ;
+             rdfs:range xsd:float ;
+             rdfs:label "危险下限"@zh .
+
+:dangerAbove rdf:type owl:DatatypeProperty ;
+             rdfs:domain :WaterQualityParameter ;
+             rdfs:range xsd:float ;
+             rdfs:label "危险上限"@zh .
+
+:indicatesSymptom rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :AbnormalBehavior ;
+                  rdfs:range xsd:string ;
+                  rdfs:label "指示症状"@zh .
+
+:riskLevel rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Disease ;
+           rdfs:range xsd:string ;
+           rdfs:label "风险等级"@zh .
+
+:hasSymptom rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Disease ;
+            rdfs:range xsd:string ;
+            rdfs:label "症状"@zh .
+
+:triggeredBy rdf:type owl:ObjectProperty ;
+             rdfs:domain :Disease ;
+             rdfs:range :WaterQualityParameter ;
+             rdfs:label "由...触发"@zh .
+
+:associatedBehavior rdf:type owl:ObjectProperty ;
+                    rdfs:domain :Disease ;
+                    rdfs:range :AbnormalBehavior ;
+                    rdfs:label "关联行为"@zh .
+
+:emergencyAction rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :Disease ;
+                 rdfs:range xsd:string ;
+                 rdfs:label "紧急措施"@zh .
+
+:prevention rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Disease ;
+            rdfs:range xsd:string ;
+            rdfs:label "预防措施"@zh .
